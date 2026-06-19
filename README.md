@@ -1,0 +1,1 @@
+Etch-a-sketch project. This is where I will demonstrate the use of all the skills learned, specifically Javascript and manipulation of the DOM.
