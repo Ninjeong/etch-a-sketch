@@ -5,3 +5,15 @@ for (let i = 1; i < 256; i++) {
     newDiv.classList.add("square");
     doc.appendChild(newDiv);
 }
+
+const squares = document.querySelectorAll(".square");
+
+squares.forEach(square => {
+    square.addEventListener('mouseenter', () => {
+        square.style.backgroundColor = 'blue';
+    });
+
+    square.addEventListener('mouseleave', () => {
+        square.style.backgroundColor = 'initial';
+    });
+});
