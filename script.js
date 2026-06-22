@@ -1,19 +1,42 @@
 const doc = document.querySelector(".container");
 
-for (let i = 1; i < 256; i++) {
-    const newDiv = document.createElement("div");
-    newDiv.classList.add("square");
-    doc.appendChild(newDiv);
+function createGrid(squareCount) {    
+
+    for (let i = 0; i < squareCount*squareCount; i++) {
+        console.log(i);
+        const newDiv = document.createElement("div");
+        newDiv.style.width = 960 / squareCount + "px";
+        newDiv.style.height = 960 / squareCount + "px";
+        newDiv.classList.add("square");
+        doc.appendChild(newDiv);
+    }
+
+
+    const squares = document.querySelectorAll(".square");
+
+    squares.forEach(square => {
+        square.addEventListener('mouseenter', () => {
+            square.style.backgroundColor = 'blue';
+        });
+
+        square.addEventListener('mouseleave', () => {
+            square.style.backgroundColor = 'initial';
+        });
+    });
 }
+createGrid(16);
 
-const squares = document.querySelectorAll(".square");
+const reqBtn = document.querySelector("#reqBtn");
 
-squares.forEach(square => {
-    square.addEventListener('mouseenter', () => {
-        square.style.backgroundColor = 'blue';
-    });
+reqBtn.addEventListener("click", () => {
+    let userGrids = prompt("Enter grid size (Max of 100): ");
+    if (userGrids > 100) {
+        userGrids = prompt("Please enter a valid grid size (Max of 100): ");
+    }
 
-    square.addEventListener('mouseleave', () => {
-        square.style.backgroundColor = 'initial';
-    });
+    const squares = document.querySelectorAll(".square");
+
+    doc.innerHTML = "";
+
+    createGrid(Number(userGrids));
 });
