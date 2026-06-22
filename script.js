@@ -10,16 +10,13 @@ function createGrid(squareCount) {
         doc.appendChild(newDiv);
     }
 
-
     const squares = document.querySelectorAll(".square");
 
     squares.forEach(square => {
         square.addEventListener('mouseenter', () => {
-            square.style.backgroundColor = 'blue';
-        });
-
-        square.addEventListener('mouseleave', () => {
-            square.style.backgroundColor = 'initial';
+            const hue = Math.floor(Math.random() * 360);
+            square.style.backgroundColor = `hsl(${hue}, 100%, 70%)`;
+            
         });
     });
 }
