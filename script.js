@@ -3,7 +3,6 @@ const doc = document.querySelector(".container");
 function createGrid(squareCount) {    
 
     for (let i = 0; i < squareCount*squareCount; i++) {
-        console.log(i);
         const newDiv = document.createElement("div");
         newDiv.style.width = 960 / squareCount + "px";
         newDiv.style.height = 960 / squareCount + "px";
